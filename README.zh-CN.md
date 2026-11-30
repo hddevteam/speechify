@@ -173,16 +173,16 @@ Speechify 现在支持两种语音后端：
 
 ### 2.1 Azure OpenAI 配置（Vision）
 
-Speechify 的 AI 视觉对齐功能依赖以下 VS Code 配置项：`speechify.visionApiKey`、`speechify.visionEndpoint`、`speechify.visionDeployment`、`speechify.refinementDeployment`。
+Speechify 的 AI 视觉对齐功能依赖以下 VS Code 配置项：`speechify.vision.apiKey`、`speechify.vision.endpoint`、`speechify.vision.deployment`、`speechify.vision.refinementDeployment`。
 
 最短配置路径：
 1. 创建或打开 **Azure OpenAI** 资源。
 2. 在 Azure 门户进入 **Keys and Endpoint**，复制：
-  - Key → `speechify.visionApiKey`
-  - Endpoint（示例：`https://<resource>.openai.azure.com`）→ `speechify.visionEndpoint`
+  - Key → `speechify.vision.apiKey`
+  - Endpoint（示例：`https://<resource>.openai.azure.com`）→ `speechify.vision.endpoint`
 3. 在 Azure AI Foundry/Studio 进入 **Deployments**，复制部署名：
-  - 视觉分析模型 → `speechify.visionDeployment`
-  - 文案精炼模型 → `speechify.refinementDeployment`
+  - 视觉分析模型 → `speechify.vision.deployment`
+  - 文案精炼模型 → `speechify.vision.refinementDeployment`
 4. 在 VS Code 设置（Speechify）中填入以上值。
 
 推荐填写策略：
@@ -242,29 +242,29 @@ const greeting = "您好，欢迎使用 VS Code Speechify 扩展！";
 - **语音角色**：支持角色扮演的声音的角色
 
 ### CosyVoice 设置
-- `speechify.speechProvider`
+- `speechify.provider`
   用途：选择语音后端。使用本地 CosyVoice 时应设为 `cosyvoice`。
-- `speechify.cosyVoiceBaseUrl`
+- `speechify.cosyVoice.baseUrl`
   用途：指定本地 CosyVoice FastAPI 服务地址。默认值是 `http://127.0.0.1:50000`。
-- `speechify.cosyVoicePromptAudioPath`
+- `speechify.cosyVoice.promptAudioPath`
   用途：指定参考音频或从参考视频抽取后保存的音频文件路径。CosyVoice 会用这段音频做声音克隆。
-- `speechify.cosyVoicePromptText`
+- `speechify.cosyVoice.promptText`
   用途：填写参考音频对应的文本内容。配置后会优先走 zero-shot 克隆；不填时会退回纯音频参考路径。
-- `speechify.cosyVoicePythonPath`
+- `speechify.cosyVoice.pythonPath`
   用途：可选。显式指定本地 Python 运行时路径，主要用于参考媒体转录时覆盖自动探测结果。
-- `speechify.cosyVoiceRequestTimeoutSeconds`
-  用途：设置本地 CosyVoice 请求超时时间。默认值是 `300`，因为 zero-shot 在本机推理时，首个音频块可能要几分钟才出来。
+- `speechify.cosyVoice.requestTimeoutSeconds`
+  用途：设置本地 CosyVoice 请求超时时间。默认值是 `900`，因为 zero-shot 在本机推理时，首个音频块可能要几分钟才出来。
 
 推荐的工作区配置示例：
 
 ```json
 {
-  "speechify.speechProvider": "cosyvoice",
-  "speechify.cosyVoiceBaseUrl": "http://127.0.0.1:50000",
-  "speechify.cosyVoicePromptAudioPath": "${workspaceFolder}/.speechify/reference-audio/my-voice.wav",
-  "speechify.cosyVoicePromptText": "希望你以后能够做的比我还好呦。",
-  "speechify.cosyVoicePythonPath": "${workspaceFolder}/vendor/CosyVoice/.venv310/bin/python",
-  "speechify.cosyVoiceRequestTimeoutSeconds": 300
+  "speechify.provider": "cosyvoice",
+  "speechify.cosyVoice.baseUrl": "http://127.0.0.1:50000",
+  "speechify.cosyVoice.promptAudioPath": "${workspaceFolder}/.speechify/reference-audio/my-voice.wav",
+  "speechify.cosyVoice.promptText": "希望你以后能够做的比我还好呦。",
+  "speechify.cosyVoice.pythonPath": "${workspaceFolder}/vendor/CosyVoice/.venv310/bin/python",
+  "speechify.cosyVoice.requestTimeoutSeconds": 900
 }
 ```
 
@@ -273,7 +273,7 @@ const greeting = "您好，欢迎使用 VS Code Speechify 扩展！";
 - 参考文本留空时，会退回 `inference_cross_lingual`
 - CosyVoice 返回的是原始 PCM 数据，因此扩展会封装为 `.wav`
 - 这条 CosyVoice FastAPI 路径不提供 Azure 那种词级时间戳，所以字幕边界目前按文本和音频总时长做近似估算
-- 某些机器上的本地 zero-shot 推理会超过两分钟。如果你仍然遇到请求超时，先提高 `speechify.cosyVoiceRequestTimeoutSeconds`，不要先假设是文本分块过长。
+- 某些机器上的本地 zero-shot 推理会超过两分钟。如果你仍然遇到请求超时，先提高 `speechify.cosyVoice.requestTimeoutSeconds`，不要先假设是文本分块过长。
 
 ### 文件输出设置
 - **格式**：音频格式（MP3、WAV、OGG）
@@ -408,3 +408,15 @@ npm run lint             # 检查代码质量
 **为开发者社区用 ❤️ 制作**
 
 *通过专业的文本转语音功能改变您的编码体验。完美适用于无障碍访问、内容创作和多语言开发工作流程。*
+
+---
+
+## 我们还打造了这些工具
+
+HD Dev Team 也在维护这些相邻场景的产品：
+
+- [稿随 ScriptPace](https://scriptpace.github.io/)
+- [时扣 WristMark](https://wristmark-app.github.io/)
+- [灵感稿 InspirationDraft](https://inspiration-draft.github.io/)
+
+👉 [按平台浏览全部产品、开源项目与扩展](https://hddevteam.github.io/)

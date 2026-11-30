@@ -472,3 +472,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Made with ❤️ for the developer community**
 
 *Transform your coding experience with professional text-to-speech capabilities. Perfect for accessibility, content creation, and multilingual development workflows.*
+
+---
+
+## More from HD Dev Team
+
+We also build tools for related everyday workflows:
+
+- [ScriptPace](https://scriptpace.github.io/)
+- [WristMark](https://wristmark-app.github.io/)
+- [InspirationDraft](https://inspiration-draft.github.io/)
+
+👉 [Browse all products, open-source projects, and extensions by platform](https://hddevteam.github.io/en/)
